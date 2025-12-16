@@ -43,9 +43,6 @@ A modern, responsive, and comprehensive School Management System built using **R
 *   **State Management:** React Context API (Auth, Fee, Teacher Contexts)
 *   **Build Tool:** Vite
 
-## 📸 Screenshots
-
-*(Add screenshots of your Dashboard, Invoice Page, and Report Card here)*
 
 ## 📂 Project Structure
 
