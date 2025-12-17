@@ -11,7 +11,6 @@ import { TeacherProvider } from './store/TeacherContext';
 import { ClassProvider } from './store/ClassContext';
 import { AttendanceProvider } from './store/AttendanceContext';
 import { FeeProvider } from './store/FeeContext';
-// import { SubjectProvider } from './store/SubjectContext'; // Uncomment if you have this
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

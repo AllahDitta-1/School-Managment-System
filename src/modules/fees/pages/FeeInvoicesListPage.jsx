@@ -1,7 +1,6 @@
 import React, { useState, useMemo } from "react";
 import {
   Plus,
-  Download,
   CreditCard,
   AlertCircle,
   TrendingUp,
@@ -92,7 +91,9 @@ const FeeInvoicesListPage = () => {
   }, [invoices]);
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500 relative p-6">
+    // Responsive Padding: p-4 on mobile, p-6 on desktop
+    <div className="space-y-6 md:space-y-8 animate-in fade-in duration-500 relative p-4 md:p-6">
+      
       {/* --- INVISIBLE PRINT CONTAINER --- */}
       {invoicesToPrint.length > 0 && (
         <div className="hidden print:block fixed inset-0 bg-white z-[9999]">
@@ -119,25 +120,25 @@ const FeeInvoicesListPage = () => {
         isDangerous={true}
       />
 
-      {/* Header */}
-      <div className="flex justify-between items-center print:hidden">
+      {/* Header: Stack on very small screens, row on others */}
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 print:hidden">
         <div>
           <h1 className="text-2xl font-bold text-slate-900">
             Financial Overview
           </h1>
         </div>
-        <div className="flex gap-3">
+        <div className="flex gap-3 w-full sm:w-auto">
           <button
             onClick={() => setIsCreateOpen(true)}
-            className="flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-lg hover:bg-slate-800"
+            className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition-colors shadow-sm"
           >
             <Plus size={16} /> New Invoice
           </button>
         </div>
       </div>
 
-      {/* Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 print:hidden">
+      {/* Stats: 1 col mobile, 2 col tablet, 4 col desktop */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 print:hidden">
         <StatCard
           title="Total Revenue"
           value={formatMoney(stats.collected)}
@@ -153,14 +154,14 @@ const FeeInvoicesListPage = () => {
           bg="bg-amber-50"
         />
         <StatCard
-          title="Rate"
+          title="Collection Rate"
           value={`${stats.rate}%`}
           icon={TrendingUp}
           color="text-indigo-600"
           bg="bg-indigo-50"
         />
         <StatCard
-          title="Invoices"
+          title="Total Invoices"
           value={stats.total}
           icon={FileText}
           color="text-slate-600"
@@ -168,18 +169,22 @@ const FeeInvoicesListPage = () => {
         />
       </div>
 
-      {/* Table */}
-      <FeeInvoiceTable
-        invoices={invoices}
-        formatMoney={formatMoney}
-        formatDate={formatDate}
-        onToggleStatus={toggleStatus}
-        selectedIds={selectedIds}
-        onSelectionChange={setSelectedIds}
-        onBulkDelete={() => setIsDeleteDialogOpen(true)} // Open Dialog
-        onBulkPrint={handleBulkPrint} // Trigger Bulk Print
-        onPrint={(inv) => handlePrint([inv])} // Trigger Single Print
-      />
+      {/* Table Container - Ensure Horizontal Scroll on Mobile */}
+      <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden print:hidden">
+        <div className="overflow-x-auto">
+          <FeeInvoiceTable
+            invoices={invoices}
+            formatMoney={formatMoney}
+            formatDate={formatDate}
+            onToggleStatus={toggleStatus}
+            selectedIds={selectedIds}
+            onSelectionChange={setSelectedIds}
+            onBulkDelete={() => setIsDeleteDialogOpen(true)} // Open Dialog
+            onBulkPrint={handleBulkPrint} // Trigger Bulk Print
+            onPrint={(inv) => handlePrint([inv])} // Trigger Single Print
+          />
+        </div>
+      </div>
 
       {/* Drawer */}
       <InvoiceDrawer
@@ -194,26 +199,24 @@ const FeeInvoicesListPage = () => {
 
 // --- Helper Components ---
 const StatCard = ({ title, value, icon: Icon, color, bg }) => (
-  <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex justify-between items-start">
+  <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex justify-between items-start transition-all hover:shadow-md">
     <div>
-      <p className="text-xs font-bold text-slate-400 uppercase">{title}</p>
-      <h3 className="text-2xl font-bold mt-1">{value}</h3>
+      <p className="text-xs font-bold text-slate-400 uppercase tracking-wide">{title}</p>
+      <h3 className="text-2xl font-bold mt-1 text-slate-800">{value}</h3>
     </div>
-    <div className={`p-2 rounded-lg ${bg} ${color}`}>
+    <div className={`p-3 rounded-xl ${bg} ${color}`}>
       <Icon size={20} />
     </div>
   </div>
 );
 
-// PRINT TEMPLATE (Pure UI)
-// 👇 REPLACE THE BOTTOM 'PrintTemplate' COMPONENT WITH THIS 👇
-
+// PRINT TEMPLATE (Optimized for A4 paper)
 const PrintTemplate = ({ invoice, formatMoney, formatDate }) => {
   const lineItems = invoice.lineItems || [];
   const hasItems = lineItems.length > 0;
 
   return (
-    <div className="w-full max-w-[210mm] mx-auto bg-white p-12 h-full font-sans text-slate-900">
+    <div className="w-full max-w-[210mm] mx-auto bg-white p-8 md:p-12 h-full font-sans text-slate-900">
       {/* 1. HEADER */}
       <div className="flex justify-between items-start border-b-2 border-slate-900 pb-8 mb-8">
         <div>
@@ -270,7 +273,7 @@ const PrintTemplate = ({ invoice, formatMoney, formatDate }) => {
         </div>
       </div>
 
-      {/* 3. DETAILED FEE TABLE (This shows the separate items) */}
+      {/* 3. DETAILED FEE TABLE */}
       <div className="mb-10 min-h-[200px]">
         <table className="w-full border-collapse">
           <thead>
@@ -288,14 +291,13 @@ const PrintTemplate = ({ invoice, formatMoney, formatDate }) => {
           </thead>
           <tbody className="divide-y divide-slate-100">
             {hasItems ? (
-              // Case A: We have specific items (Tuition, Park, etc.)
+              // Case A: Specific items
               lineItems.map((item, index) => (
                 <tr key={index}>
                   <td className="py-4 px-4 text-slate-400 text-sm font-medium">
                     {String(index + 1).padStart(2, "0")}
                   </td>
                   <td className="py-4 px-4">
-                    {/* Shows "Tuition Fee" in bold, and description below it */}
                     <p className="font-bold text-slate-800 text-sm">
                       {item.type || "Fee"}
                     </p>
@@ -311,7 +313,7 @@ const PrintTemplate = ({ invoice, formatMoney, formatDate }) => {
                 </tr>
               ))
             ) : (
-              // Case B: Fallback for old invoices without details
+              // Case B: Fallback
               <tr>
                 <td className="py-4 px-4 text-slate-400 text-sm font-medium">
                   01
