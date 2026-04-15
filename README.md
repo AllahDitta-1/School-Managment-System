@@ -1,63 +1,52 @@
-# 🎓 School Management System (EduERP)
+# School Management System
 
-A modern, responsive, and comprehensive School Management System built using **React.js** and **Tailwind CSS**. This application streamlines school administration with role-based access control for Admins, Teachers, Students, and Parents.
+School Management System is a role-based admin platform built with React and Tailwind CSS. It is designed to help schools organize academics, fee workflows, attendance, results, and parent or student-facing portal experiences from a single interface.
 
-## 🚀 Key Features
+## Features
 
-### 🏛️ Admin Dashboard
-*   **User Management:** detailed profiles for Students, Teachers, and Parents.
-*   **Role-Based Access:** Secure routing and sidebar navigation based on user roles (Admin, Teacher, Parent, Student).
-*   **Global Search & Filtering:** Advanced filtering for student lists, fee records, and exam results.
+- Role-based experiences for admins, teachers, parents, and students.
+- Student, teacher, class, section, and subject management flows.
+- Fee invoicing, printable receipts, and finance tracking.
+- Exam scheduling, result entry, and report-card style outputs.
+- Attendance management for academic and staff workflows.
+- Responsive dashboard layout with reusable UI modules.
 
-### 💰 Finance & Fees
-*   **Invoice Generation:** Create custom fee structures (Tuition, Transport, Funds).
-*   **Printable Invoices:** Professional print layouts for fee receipts.
-*   **Bulk Actions:** Bulk print and export fee data to CSV.
-*   **Tracking:** Visual stats for collected vs. pending fees.
+## Tech Stack
 
-### 📝 Exams & Results
-*   **Exam Management:** Schedule exams and generate papers.
-*   **Result Entry:** Easy-to-use interface for teachers to input marks.
-*   **Smart Report Cards:** Auto-calculates grades, percentages, and pass/fail status.
-*   **Bulk Printing:** Generate and print report cards for an entire class in one click with page-break support.
+- React
+- Vite
+- Tailwind CSS
+- React Router DOM
+- Lucide React
+- Chart.js
+- jsPDF
 
-### 📅 Attendance & Academics
-*   **Teacher Attendance:** Admin interface to mark staff attendance (Present, Late, Leave).
-*   **Timetable:** Visual class schedules.
-*   **Academic Structure:** Management of Classes, Sections, and Subjects.
-
-### 👨‍👩‍👧‍👦 Portals
-*   **Parent Portal:** View children's attendance, fees, and download report cards.
-*   **Student Portal:** Access homework, timetables, and exam results.
-
-### 🔔 Communication
-*   **Notifications:** Real-time alerts for school events and holidays.
-*   **Messaging:** Internal communication system.
-
-## 🛠️ Tech Stack
-
-*   **Frontend:** React.js
-*   **Styling:** Tailwind CSS
-*   **Icons:** Lucide React
-*   **Routing:** React Router DOM
-*   **State Management:** React Context API (Auth, Fee, Teacher Contexts)
-*   **Build Tool:** Vite
-
-
-## 📂 Project Structure
+## Getting Started
 
 ```bash
-src/
-├── components/         # Reusable UI components (Buttons, Modals, Tables)
-├── layouts/            # MainLayout (Sidebar), AuthLayout, PortalLayout
-├── modules/            # Feature-based folders
-│   ├── admin/          # Settings & User management
-│   ├── attendance/     # Student & Teacher attendance
-│   ├── exams/          # Exam scheduling & Results
-│   ├── fees/           # Invoicing & Payments
-│   ├── students/       # Student CRUD
-│   ├── teachers/       # Teacher CRUD
-│   └── portal/         # Student & Parent specific views
-├── routes/             # AppRoutes & ProtectedRoute
-├── store/              # Global Context Providers
-└── utils/              # Helper functions
+npm install
+npm run dev
+```
+
+## Available Scripts
+
+- `npm run dev` starts the development server.
+- `npm run build` creates the production build.
+- `npm run preview` previews the production build.
+- `npm run lint` runs ESLint.
+
+## Project Structure
+
+- `src/modules` contains feature-based areas such as exams, fees, attendance, and portal views.
+- `src/components` contains reusable UI pieces used throughout the system.
+- `src/layouts` and `src/routes` organize protected navigation and shell structure.
+- `src/store` provides shared application state through context providers.
+
+## Notes
+
+- The existing repository name keeps the original spelling, while the README uses the corrected project title.
+- Review `.env` usage and API integration details before treating this as a production-ready system.
+
+## Author
+
+Allah Ditta
